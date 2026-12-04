@@ -1,0 +1,15 @@
+[
+  {
+    "id": "tmux",
+    "name": "tmux",
+    "summary": "Multiplexor de terminal: sesiones, ventanas y paneles.",
+    "version": "3.6",
+    "status": "ready"
+  },
+  {
+    "id": "alacritty",
+    "name": "Alacritty",
+    "summary": "Emulador de terminal acelerado por GPU.",
+    "status": "soon"
+  }
+]

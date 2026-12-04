@@ -1,0 +1,91 @@
+{
+  "name": "tmux",
+  "version": "3.6",
+  "prefix": "Ctrl+b",
+  "sections": [
+    {
+      "id": "sesiones",
+      "title": "Sesiones",
+      "note": "Una sesión es un espacio de trabajo que sigue vivo aunque cierres la terminal.",
+      "items": [
+        { "cli": "tmux new -s nombre", "desc": "Crear una sesión con nombre" },
+        { "cli": "tmux ls", "desc": "Listar sesiones" },
+        { "cli": "tmux attach -t nombre", "desc": "Volver a una sesión" },
+        { "cli": "tmux kill-session -t nombre", "desc": "Cerrar una sesión" },
+        { "keys": ["prefix", "d"], "desc": "Salir sin cerrarla (detach)" },
+        { "keys": ["prefix", "s"], "desc": "Ver y elegir sesiones" },
+        { "keys": ["prefix", "$"], "desc": "Renombrar la sesión" },
+        { "keys": ["prefix", "("], "desc": "Sesión anterior" },
+        { "keys": ["prefix", ")"], "desc": "Sesión siguiente" },
+        { "keys": ["prefix", "L"], "desc": "Última sesión usada" }
+      ]
+    },
+    {
+      "id": "ventanas",
+      "title": "Ventanas (pestañas)",
+      "note": "Cada ventana ocupa toda la pantalla; aparecen como pestañas en la barra inferior.",
+      "items": [
+        { "keys": ["prefix", "c"], "desc": "Nueva ventana" },
+        { "keys": ["prefix", ","], "desc": "Renombrar ventana" },
+        { "keys": ["prefix", "n"], "desc": "Ventana siguiente" },
+        { "keys": ["prefix", "p"], "desc": "Ventana anterior" },
+        { "keys": ["prefix", "0…9"], "desc": "Ir a la ventana por número" },
+        { "keys": ["prefix", "l"], "desc": "Última ventana usada" },
+        { "keys": ["prefix", "w"], "desc": "Ver y elegir ventanas" },
+        { "keys": ["prefix", "'"], "desc": "Ir a ventana escribiendo su número" },
+        { "keys": ["prefix", "f"], "desc": "Buscar ventana por texto" },
+        { "keys": ["prefix", "."], "desc": "Mover ventana a otro número" },
+        { "keys": ["prefix", "&"], "desc": "Cerrar ventana (pide confirmación)" }
+      ]
+    },
+    {
+      "id": "paneles",
+      "title": "Paneles (divisiones)",
+      "note": "Un panel es una división de la ventana; cada uno tiene su propia terminal.",
+      "items": [
+        { "keys": ["prefix", "%"], "desc": "Dividir izquierda | derecha" },
+        { "keys": ["prefix", "\""], "desc": "Dividir arriba / abajo" },
+        { "keys": ["prefix", "←↑→↓"], "desc": "Moverse entre paneles" },
+        { "keys": ["prefix", "o"], "desc": "Siguiente panel" },
+        { "keys": ["prefix", ";"], "desc": "Último panel usado" },
+        { "keys": ["prefix", "q"], "desc": "Mostrar números de panel" },
+        { "keys": ["prefix", "z"], "desc": "Zoom: maximizar / restaurar panel" },
+        { "keys": ["prefix", "x"], "desc": "Cerrar panel (pide confirmación)" },
+        { "keys": ["prefix", "!"], "desc": "Sacar el panel a su propia ventana" },
+        { "keys": ["prefix", "{"], "desc": "Intercambiar con el panel anterior" },
+        { "keys": ["prefix", "}"], "desc": "Intercambiar con el panel siguiente" },
+        { "keys": ["prefix", "Space"], "desc": "Cambiar de distribución (layout)" },
+        { "keys": ["prefix", "Ctrl+←↑→↓"], "desc": "Redimensionar de a 1 celda" },
+        { "keys": ["prefix", "Alt+←↑→↓"], "desc": "Redimensionar de a 5 celdas" }
+      ]
+    },
+    {
+      "id": "copiar",
+      "title": "Scroll y copiar",
+      "note": "El modo copia sirve para hacer scroll en el historial y copiar texto. Atajos en modo emacs (el predeterminado).",
+      "items": [
+        { "keys": ["prefix", "["], "desc": "Entrar al modo copia / scroll" },
+        { "keys": ["prefix", "PgUp"], "desc": "Entrar y subir una página" },
+        { "keys": ["q"], "desc": "Salir del modo copia" },
+        { "keys": ["Ctrl+r"], "desc": "Buscar hacia arriba" },
+        { "keys": ["Ctrl+s"], "desc": "Buscar hacia abajo" },
+        { "keys": ["Ctrl+Space"], "desc": "Empezar selección" },
+        { "keys": ["Alt+w"], "desc": "Copiar selección y salir" },
+        { "keys": ["prefix", "]"], "desc": "Pegar lo copiado" },
+        { "keys": ["prefix", "="], "desc": "Elegir qué pegar del historial" }
+      ]
+    },
+    {
+      "id": "otros",
+      "title": "Ayuda y otros",
+      "items": [
+        { "keys": ["prefix", "?"], "desc": "Ver todos los atajos" },
+        { "keys": ["prefix", ":"], "desc": "Escribir un comando de tmux" },
+        { "keys": ["prefix", "r"], "desc": "Redibujar la pantalla" },
+        { "keys": ["prefix", "t"], "desc": "Mostrar un reloj" },
+        { "keys": ["prefix", "~"], "desc": "Ver mensajes anteriores" },
+        { "cli": "tmux source-file ~/.tmux.conf", "desc": "Recargar la configuración" }
+      ]
+    }
+  ]
+}
