@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>skills · orbital docs</title>
+  <meta name="description" content="Skills de Matt Pocock para el agente pi: fases, uso y cómo se lanzan.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="skills">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">orbital<span>/</span>docs</a>
+      <a class="back" href="/">← Todas las docs</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Skills <small>mattpocock/skills</small></h1>
+      <p>Instaladas globalmente en <code>~/.agents/skills/</code> para el agente pi.</p>
+      <div class="callout">
+        Ciclo por historia: <span class="step">5</span> → <span class="step">6</span> → (<span class="step">7</span>) → <span class="step">8</span>.
+        Pasos 0–4: inicio de proyecto o funcionalidad grande.
+        <div class="legend">
+          <span class="mode auto">auto</span> el agente la carga cuando la tarea encaja.
+          <span class="mode manual">manual</span> se lanza con <code>/skill:&lt;nombre&gt;</code>.
+        </div>
+      </div>
+    </section>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Buscar skill… (pulsa /)" autocomplete="off">
+      <div class="filters" id="filters">
+        <button type="button" data-mode="" aria-pressed="true">Todas</button>
+        <button type="button" data-mode="manual" aria-pressed="false">Manual</button>
+        <button type="button" data-mode="auto" aria-pressed="false">Auto</button>
+      </div>
+    </div>
+    <div id="sections"></div>
+
+    <section class="notes">
+      <details class="section" id="comandos" open>
+        <summary><h2>Comandos</h2></summary>
+        <div class="body rows">
+          <div class="row"><code class="cli" data-copy>npx skills@latest add mattpocock/skills -g -a pi -s &lt;skill&gt;</code><span class="desc">Instalar</span></div>
+          <div class="row"><code class="cli" data-copy>npx skills update -g</code><span class="desc">Actualizar</span></div>
+        </div>
+      </details>
+      <details class="section" id="plane">
+        <summary><h2>Adaptación a Plane</h2></summary>
+        <div class="body prose">
+          <p>No hay skill para adaptar trackers. Se hace con <code>setup-matt-pocock-skills</code>: la opción <b>Other</b> escribe <code>docs/agents/issue-tracker.md</code> en cada repo y el resto de skills lo consulta.</p>
+          <p>Plantillas en <code>~/.agents/skills/templates/</code> (sin <code>SKILL.md</code>: no se carga como skill y <code>npx skills update</code> no la toca):</p>
+          <ul>
+            <li><code>issue-tracker-plane.md</code> → <code>docs/agents/issue-tracker.md</code></li>
+            <li><code>triage-labels-plane.md</code> → <code>docs/agents/triage-labels.md</code></li>
+          </ul>
+          <p>Al ejecutar <code>setup-matt-pocock-skills</code>: elegir <b>Other</b>, responder <b>no</b> a las etiquetas por defecto e indicar que use ambas plantillas.</p>
+          <p>No se modifican las skills instaladas: <code>npx skills update</code> sobrescribiría los cambios.</p>
+        </div>
+      </details>
+      <details class="section" id="limitaciones">
+        <summary><h2>Limitaciones</h2></summary>
+        <div class="body prose">
+          <ul>
+            <li>Las skills dicen «Call the Skill tool»; pi no tiene esa herramienta, el agente lee el <code>SKILL.md</code>. Comprobar en el primer uso.</li>
+            <li>La plantilla de Plane no se ha probado con <code>to-tickets</code> ni <code>wayfinder</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <p class="foot">Fuente: <a href="https://github.com/mattpocock/skills">mattpocock/skills</a> · <a href="https://www.aihero.dev/skills">aihero.dev/skills</a>. Toca un comando <code>$</code> para copiarlo.</p>
+  </main>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

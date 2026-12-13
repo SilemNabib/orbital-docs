@@ -28,7 +28,7 @@ async function renderHome() {
       ready ? { class: "card", href: `/${d.id}/` } : { class: "card soon" },
       el("h2", {}, d.name),
       el("p", {}, d.summary),
-      el("span", { class: "tag" }, ready ? `v${d.version}` : "próximamente"),
+      el("span", { class: "tag" }, ready ? (d.tag ?? `v${d.version}`) : "próximamente"),
     );
     grid.append(card);
   }
@@ -117,6 +117,74 @@ async function renderDoc(id) {
   });
 
   // "/" enfoca el buscador (como en muchos sitios de docs)
+  bindSearchKeys(search);
+}
+
+// Skills: lista por fases, abiertas por defecto; filtro por texto y por modo de lanzamiento.
+async function renderSkills() {
+  const doc = await load("/data/skills.json");
+  const main = $("#sections");
+  const cards = [];
+
+  for (const p of doc.phases) {
+    const list = el("div", { class: "rows" });
+    const section = el("details", { class: "section", id: p.id, open: "" },
+      el("summary", {},
+        el("h2", {}, p.title),
+        el("span", { class: "count" }, String(p.skills.length)),
+      ),
+      el("div", { class: "body" }, p.note ? el("p", {}, p.note) : null, list),
+    );
+    for (const s of p.skills) {
+      const desc = el("p", { class: "desc" });
+      desc.innerHTML = s.desc; // contenido propio de skills.json
+      const card = el("div", { class: "row skill" },
+        el("div", { class: "skill-head" },
+          s.step ? el("span", { class: "step", title: "Paso del flujo" }, s.step) : null,
+          el("a", { class: "skill-name", href: `${doc.repo}/${s.path}/${s.name}`, target: "_blank", rel: "noopener" }, s.name),
+          el("span", { class: `mode ${s.mode}` }, s.mode),
+        ),
+        desc,
+      );
+      card.dataset.text = `${s.name} ${desc.textContent} ${p.title}`.toLowerCase();
+      card.dataset.mode = s.mode;
+      list.append(card);
+      cards.push({ card, section });
+    }
+    main.append(section);
+  }
+
+  const empty = el("p", { class: "empty", hidden: "" }, "Sin resultados.");
+  main.append(empty);
+
+  const search = $("#search");
+  let mode = "";
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    const visible = new Set();
+    for (const { card, section } of cards) {
+      const match = (!q || card.dataset.text.includes(q)) && (!mode || card.dataset.mode === mode);
+      card.hidden = !match;
+      if (match) visible.add(section);
+    }
+    for (const s of main.querySelectorAll(".section")) {
+      s.hidden = !visible.has(s);
+      if (q || mode) s.open = true;
+    }
+    empty.hidden = visible.size > 0;
+  };
+  search.addEventListener("input", apply);
+  for (const b of document.querySelectorAll("#filters button")) {
+    b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      for (const o of document.querySelectorAll("#filters button")) o.setAttribute("aria-pressed", String(o === b));
+      apply();
+    });
+  }
+  bindSearchKeys(search);
+}
+
+function bindSearchKeys(search) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== search) {
       e.preventDefault();
@@ -129,8 +197,14 @@ async function renderDoc(id) {
   });
 }
 
+// Comandos escritos en el HTML: copiar al tocar
+for (const code of document.querySelectorAll("[data-copy]")) {
+  code.replaceWith(renderCli(code.textContent));
+}
+
 const page = document.body.dataset.page;
-(page === "home" ? renderHome() : renderDoc(page)).catch((err) => {
+const renderers = { home: renderHome, skills: renderSkills };
+(renderers[page] ?? (() => renderDoc(page)))().catch((err) => {
   console.error(err);
   document.querySelector("main").append(el("p", { class: "empty" }, "No se pudo cargar el contenido."));
 });

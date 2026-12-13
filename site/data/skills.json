@@ -1,0 +1,69 @@
+{
+  "name": "Skills de Matt Pocock",
+  "repo": "https://github.com/mattpocock/skills/tree/main/skills",
+  "phases": [
+    {
+      "id": "preparar",
+      "title": "Preparar",
+      "skills": [
+        { "step": "0", "name": "setup-matt-pocock-skills", "path": "engineering", "mode": "manual", "desc": "Una vez por repo: tracker (Plane), glosario y ADRs. Requisito de <code>to-spec</code>, <code>to-tickets</code>, <code>wayfinder</code> y <code>code-review</code>." },
+        { "step": "0", "name": "setup-pre-commit", "path": "misc", "mode": "auto", "desc": "Husky + lint-staged + tipos + tests en el commit." }
+      ]
+    },
+    {
+      "id": "definir",
+      "title": "Definir",
+      "skills": [
+        { "step": "1", "name": "grill-with-docs", "path": "engineering", "mode": "manual", "desc": "Entrevista para afinar el plan; crea <code>GLOSSARY.md</code> y ADRs." },
+        { "step": "1", "name": "grill-me", "path": "productivity", "mode": "manual", "desc": "Igual, sin generar documentos." },
+        { "step": "2", "name": "handoff", "path": "productivity", "mode": "manual", "desc": "Resume la conversación para que otro agente revise el plan." },
+        { "step": "3", "name": "to-spec", "path": "engineering", "mode": "manual", "desc": "Convierte la conversación en especificación y la publica en el tracker." },
+        { "step": "4", "name": "to-tickets", "path": "engineering", "mode": "manual", "desc": "Divide la especificación en historias pequeñas con dependencias." },
+        { "step": "—", "name": "wayfinder", "path": "engineering", "mode": "manual", "desc": "Trabajo que no cabe en una sesión: mapa de decisiones en el tracker. Va antes de <code>to-spec</code>." },
+        { "step": "4b", "name": "triage", "path": "engineering", "mode": "manual", "desc": "Revisar backlog (Por refinar): categoriza, comprueba si ya existe, reproduce bugs y deja brief para agente o humano." }
+      ]
+    },
+    {
+      "id": "construir",
+      "title": "Construir",
+      "skills": [
+        { "step": "5", "name": "tdd", "path": "engineering", "mode": "auto", "desc": "Por historia: test rojo, verde y refactor." },
+        { "step": "—", "name": "diagnosing-bugs", "path": "engineering", "mode": "auto", "desc": "Fallos difíciles o regresiones de rendimiento." }
+      ]
+    },
+    {
+      "id": "revisar",
+      "title": "Revisar",
+      "skills": [
+        { "step": "6", "name": "code-review", "path": "engineering", "mode": "auto", "desc": "Antes de sacar el PR de borrador: revisión de estándares + historia en subagentes paralelos." },
+        { "step": "7", "name": "wizard", "path": "engineering", "mode": "auto", "desc": "Guía bash para pasos que solo hace el usuario (producción, credenciales)." }
+      ]
+    },
+    {
+      "id": "aprender",
+      "title": "Aprender",
+      "skills": [
+        { "step": "8", "name": "retro", "path": "engineering", "mode": "manual", "desc": "Al cerrar historia o si un error se repite: propone checks, estándares o navegación." }
+      ]
+    },
+    {
+      "id": "transversal",
+      "title": "Transversal",
+      "skills": [
+        { "step": "—", "name": "writing-for-agents", "path": "productivity", "mode": "auto", "desc": "Escribir <code>AGENTS.md</code> y skills. La usa <code>retro</code>." },
+        { "step": "—", "name": "to-questionnaire", "path": "productivity", "mode": "manual", "desc": "Convertir una decisión abierta en cuestionario para el cliente." }
+      ]
+    },
+    {
+      "id": "dependencias",
+      "title": "Dependencias",
+      "note": "Instaladas, no se llaman directamente.",
+      "skills": [
+        { "name": "grilling", "path": "productivity", "mode": "auto", "desc": "La usan <code>grill-me</code>, <code>grill-with-docs</code> y <code>wayfinder</code>." },
+        { "name": "domain-modeling", "path": "engineering", "mode": "auto", "desc": "La usan <code>grill-with-docs</code> y <code>wayfinder</code>." },
+        { "name": "prototype", "path": "engineering", "mode": "auto", "desc": "La usa <code>wayfinder</code>." },
+        { "name": "research", "path": "engineering", "mode": "auto", "desc": "La usa <code>wayfinder</code>." }
+      ]
+    }
+  ]
+}

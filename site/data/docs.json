@@ -7,6 +7,13 @@
     "status": "ready"
   },
   {
+    "id": "skills",
+    "name": "Skills",
+    "summary": "Skills de Matt Pocock para el agente pi: fases y cómo se lanzan.",
+    "tag": "20 skills",
+    "status": "ready"
+  },
+  {
     "id": "alacritty",
     "name": "Alacritty",
     "summary": "Emulador de terminal acelerado por GPU.",

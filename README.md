@@ -1,6 +1,6 @@
 # orbital-docs
 
-Chuletas de atajos de teclado (tmux, alacritty…). Público en https://orbital-docs.silemnabib.me
+Chuletas de atajos de teclado (tmux, alacritty…) y referencia de skills de agentes (`/skills/`). Público en https://orbital-docs.silemnabib.me
 
 Sitio estático sin build: HTML + CSS + JS que lee el contenido desde `site/data/*.json`.
 
@@ -17,6 +17,8 @@ Abrir http://localhost:8000
 1. `site/data/<id>.json`: contenido (copiar la estructura de `tmux.json`).
 2. `site/<id>/index.html`: copiar `site/tmux/index.html` y cambiar título, `data-page="<id>"` y el texto de cabecera.
 3. `site/data/docs.json`: añadir la entrada con `"status": "ready"`.
+
+La página `/skills/` tiene su propio formato (`site/data/skills.json`: fases → skills con `step`, `name`, `path`, `mode`, `desc`) y renderer (`renderSkills` en `app.js`).
 
 Cada atajo es `{ "keys": ["prefix", "c"], "desc": "…" }` (`"prefix"` se muestra como el prefijo de la doc) o `{ "cli": "comando", "desc": "…" }`.
 
