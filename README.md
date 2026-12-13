@@ -24,7 +24,7 @@ Cada atajo es `{ "keys": ["prefix", "c"], "desc": "…" }` (`"prefix"` se muestr
 
 ## Imagen
 
-`Dockerfile`: nginx sin root (puerto 8080) con `site/` copiado. Se despliega desde [orbital-grid](https://github.com/SilemNabib/orbital-grid) (`apps/orbital-docs/`).
+`Dockerfile`: nginx sin root (puerto 8080) con `site/` copiado. En el build, `?v=dev` de los HTML se cambia por el commit (`VERSION`) para que Cloudflare (que cachea CSS/JS 4 h) sirva siempre la versión nueva. Al añadir una página, enlazar los assets con `?v=dev`. Se despliega desde [orbital-grid](https://github.com/SilemNabib/orbital-grid) (`apps/orbital-docs/`).
 
 Cada push a `main` dispara `.github/workflows/image.yml`, que publica:
 
